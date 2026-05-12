@@ -1,0 +1,40 @@
+{
+  "station_type": "solar",
+  "rated_power_mw": 50.0,
+  "training_samples": 67200,
+  "epochs": 100,
+  "batch_size": 128,
+  "seq_len": 96,
+  "learning_rate": 0.0002,
+  "features": [
+    "irradiance",
+    "temperature",
+    "humidity",
+    "pressure",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "month",
+    "day_of_week"
+  ],
+  "base_features": [
+    "irradiance",
+    "temperature",
+    "humidity",
+    "pressure"
+  ],
+  "time_features": [
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "month",
+    "day_of_week"
+  ],
+  "device": "cuda",
+  "model_architecture": {
+    "generator": "LSTM (3 layers, 128->64->32 hidden units)",
+    "discriminator": "4-layer MLP (128->64->32->1)"
+  }
+}
